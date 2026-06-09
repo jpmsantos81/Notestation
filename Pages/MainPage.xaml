@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Notestation.MainPage"
+             Title="Menu principal"
+             BackgroundColor="#082319"
+             Shell.NavBarIsVisible="False">
+
+    <Grid ColumnDefinitions="*,2*,*"
+          RowDefinitions="*,2*,*">
+
+        <Image 
+        Grid.Row="1" Grid.Column="0"
+        Margin="0"
+        Source="listas_icone.png"
+        Aspect="AspectFit"
+        VerticalOptions="Start"
+        HorizontalOptions="Center"
+        Scale="1">
+        <Image.GestureRecognizers>
+                <TapGestureRecognizer Tapped="IrParaListas"/>
+        </Image.GestureRecognizers>
+        </Image>
+
+        <Image 
+         Grid.Row="1" Grid.Column="1"
+         Margin="1"
+         Source="titulo_melhore.png"
+         Aspect="AspectFit"
+         VerticalOptions="Start"
+         HorizontalOptions="Center"
+         Scale="1"/>
+
+        <Image 
+         Grid.Row="1" Grid.Column="2"
+         Margin="0"
+         Source="trabalho_icone.png"
+         Aspect="AspectFit"
+         VerticalOptions="Start"
+         HorizontalOptions="Center"
+         Scale="1">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Tapped="IrParaTrabalhos"/>
+            </Image.GestureRecognizers>
+        </Image>
+
+    </Grid>
+
+</ContentPage>

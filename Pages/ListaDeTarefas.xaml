@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Notestation.ListaDeTarefas"
+             xmlns:VM="clr-namespace:Notestation.Viewmodels"
+             x:DataType="VM:ListaDeTarefasVM"
+             xmlns:Models="clr-namespace:Notestation.Models"
+             Title="ListaDeTarefas"
+             Padding="0"
+             BackgroundColor="#082319">
+    
+    <Grid ColumnDefinitions="*,3*,*"
+          RowDefinitions="*,4*"
+          Padding="0">
+        <!-- Inicio da Barra de navegação -->
+        <Image 
+            Grid.Row="0" Grid.Column="0"
+            Margin="0,7"
+            Source="seta_voltar.png"
+            Aspect="AspectFit"
+            VerticalOptions="Start"
+            HorizontalOptions="Start"
+            Scale="0.4">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Tapped="Voltar"/>
+            </Image.GestureRecognizers>
+        </Image>
+        <Image 
+            Grid.Row="0" Grid.Column="1"
+            Margin="0"
+            Source="titulo_listas.png"
+            Aspect="AspectFit"
+            VerticalOptions="Start"
+            HorizontalOptions="Center"
+            Scale="0.8"/>
+        <Image
+            Grid.Row="0" Grid.Column="2"
+            Source="add_icon.png"
+            Margin="0"
+            Aspect="AspectFit"
+            VerticalOptions="Start"
+            HorizontalOptions="End"
+            Scale="0.4">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Tapped="AdicionarCard"/>
+            </Image.GestureRecognizers>
+        </Image>
+        <!-- Fim da Barra de navegação -->
+        <!-- Inicio do conteúdo -->
+        <CollectionView
+            Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+            Margin="20,10"
+            ItemsSource="{Binding Cards}"
+            SelectionMode="Single"
+            ItemSizingStrategy="MeasureFirstItem"
+            ItemsUpdatingScrollMode="KeepScrollOffset">
+
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout 
+                Orientation="Vertical"
+                Span="2"
+                HorizontalItemSpacing="20"
+                VerticalItemSpacing="15"/>
+            </CollectionView.ItemsLayout>
+            
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="Models:CardDaTarefa">
+                    <Border
+                    BackgroundColor="#ff7a28"
+                    StrokeThickness="0"
+                    Padding="0,0,0,15"
+                    StrokeShape="RoundRectangle 23">
+                        <VerticalStackLayout>
+                            
+                            <Border
+                            BackgroundColor="#fffcf3"
+                            StrokeThickness="0"
+                            Padding="10"
+                            StrokeShape="RoundRectangle 23">
+                                <Label
+                                Text="{Binding Titulo}"
+                                FontSize="32"
+                                MaxLines="1"
+                                LineBreakMode="TailTruncation"
+                                FontFamily="CyGroteskWideBold"
+                                FontAttributes="Bold"
+                                TextColor="#082319"/>
+                            </Border>
+
+                            <Label
+                            Margin="10,5"
+                            HorizontalTextAlignment="Start"
+                            Text="{Binding Descricao}"
+                            FontSize="16"
+                            MaxLines="3"
+                            FontFamily="OpenSansRegular"
+                            TextColor="#4c3120"
+                            LineBreakMode="WordWrap"
+                            VerticalOptions="Start"
+                            />
+
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <!-- Fim do conteúdo -->
+    </Grid>
+</ContentPage>
