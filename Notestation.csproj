@@ -29,7 +29,6 @@
 
 		<!-- Display name -->
 		<ApplicationTitle>Notestation</ApplicationTitle>
-
 		<!-- App Identifier -->
 		<ApplicationId>com.companyname.notestation</ApplicationId>
 

@@ -1,20 +1,29 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System.Collections.ObjectModel;
+using System.Text.Json.Serialization;
 
 namespace Notestation.Models
 {
     public partial class CardDaTarefa : ObservableObject
     {
-        public ObservableCollection<Tarefa> Tarefas { get; set; } = new ObservableCollection<Tarefa>();
+        public ObservableCollection<Tarefa> Tarefas { get; set; } = [];
 
         [ObservableProperty]
-        private string titulo;
+        public partial string Titulo { get; set; }
         [ObservableProperty]
-        private string descricao;
-        public string Id { get; } = Guid.NewGuid().ToString();
+        public partial string Descricao { get; set; }
+        public string Id { get; }
         public bool Mutavel { get; set; } = true;
         public CardDaTarefa(string titulo, string descricao = "...")
         {
+            Titulo = titulo;
+            Descricao = descricao;
+            Id = Guid.NewGuid().ToString();
+        }
+        [JsonConstructor]
+        private CardDaTarefa(string titulo, string descricao, string id)
+        {
+            Id = id;
             Titulo = titulo;
             Descricao = descricao;
         }

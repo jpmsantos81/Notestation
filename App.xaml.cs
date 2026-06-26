@@ -4,7 +4,7 @@ namespace Notestation
 {
     public partial class App : Application
     {
-        public static StateService StateService { get; } = new StateService();
+        public static StateService StateService { get; private set; } = new StateService();
         public App()
         {
             InitializeComponent();

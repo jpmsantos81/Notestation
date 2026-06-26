@@ -54,11 +54,11 @@
             SelectionMode="Single"
             ItemSizingStrategy="MeasureFirstItem"
             ItemsUpdatingScrollMode="KeepScrollOffset">
-
+                
             <CollectionView.ItemsLayout>
                 <GridItemsLayout 
                 Orientation="Vertical"
-                Span="2"
+                Span="{OnIdiom Desktop='2', Tablet='2', TV='3'}"
                 HorizontalItemSpacing="20"
                 VerticalItemSpacing="15"/>
             </CollectionView.ItemsLayout>
@@ -92,12 +92,11 @@
                             HorizontalTextAlignment="Start"
                             Text="{Binding Descricao}"
                             FontSize="16"
-                            MaxLines="3"
+                            MaxLines="6"
                             FontFamily="OpenSansRegular"
                             TextColor="#4c3120"
                             LineBreakMode="WordWrap"
-                            VerticalOptions="Start"
-                            />
+                            VerticalOptions="Start"/>
 
                         </VerticalStackLayout>
                     </Border>
@@ -105,5 +104,12 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
         <!-- Fim do conteúdo -->
+        <!--Indicador de carregamento-->
+        <ActivityIndicator Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+            x:Name="Carregador"
+            Color="#e1fcee"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Scale="5"/>
     </Grid>
 </ContentPage>
