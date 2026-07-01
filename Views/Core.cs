@@ -14,8 +14,13 @@ namespace Notestation.Views
                 Shape = null
             });
         }
-        public static Popup PopupPadrao(double spacing = 10, params View[] views)
+        public static Popup PopupPadrao(out VerticalStackLayout vsl, double spacing = 10, params View[] views)
         {
+            vsl = new VerticalStackLayout
+            {
+                Spacing = spacing
+            };
+
             var p = new Popup
             {
                 BackgroundColor = Colors.Transparent,
@@ -29,56 +34,50 @@ namespace Notestation.Views
                     {
                         CornerRadius = new CornerRadius(25)
                     },
-                    Content = new VerticalStackLayout
-                    {
-                        Spacing = spacing
-                    }
+                    Content = vsl
                 }
             };
 
-            if (p.Content is Border border && border.Content is VerticalStackLayout vsl)
-                foreach (var view in views)
-                    vsl.Add(view);
+            foreach (var view in views)
+                vsl.Add(view);
 
             return p;
         }
-        public static Border EntryPadrao(out Editor entry, Thickness padding)
+
+        /// <param name="padding">Espaçamento da borda até o conteúdo. Padrão: new(10,5)</param>
+        public static Border InputPadrao(out Editor editor, Thickness padding, string placeholder = "", int largura = 20)
         {
-            entry = new Editor
+            editor = new Editor
             {
                 Opacity = 100,
-                TextColor = Color.FromRgba("#4c3120"),
+
+                TextColor = Color.FromRgba("#13513a"),
                 FontAttributes = FontAttributes.Bold,
                 FontSize = 26,
-                IsTextPredictionEnabled = true,
                 HorizontalTextAlignment = TextAlignment.Start,
                 VerticalTextAlignment = TextAlignment.Center,
                 FontFamily = "CyGroteskWideBold",
                 Margin = 0,
                 CharacterSpacing = 0,
+                PlaceholderColor = Color.FromRgba("#a6a6a6"),
+                Placeholder = placeholder,
                 AutoSize = EditorAutoSizeOption.TextChanges
 
             };
             var label = new Label
             {
-                Text = "Testettete",
-                //TextColor = Color.FromRgba("#4c3120"),
+                Text = string.Empty,
                 TextColor = Colors.Transparent,
                 FontFamily = "CyGroteskWideBold",
                 FontAttributes = FontAttributes.Bold,
                 FontSize = 26,
-                Margin = new Thickness(5,0),
+                Margin = new Thickness(5, 0),
                 HorizontalTextAlignment = TextAlignment.Start,
                 VerticalTextAlignment = TextAlignment.Center
             };
-            entry.TextChanged += (sender, e) =>
-            {
-                if (sender is Editor entry1)
-                {
-                    label.Text = entry1.Text;
-                }
-            };
-                var border = new Border
+            for (int i = 0; i < largura; i++)
+                label.Text += "w";
+            var border = new Border
             {
                 StrokeShape = new RoundRectangle
                 {
@@ -91,7 +90,7 @@ namespace Notestation.Views
                 Content = new Grid
                 {
                     label,
-                    entry
+                    editor
                 }
             };
             return border;
@@ -117,6 +116,33 @@ namespace Notestation.Views
                     HorizontalTextAlignment = TextAlignment.Center,
                     FontAttributes = FontAttributes.Bold,
                     FontSize = tamanho
+                }
+            };
+        }
+        public static Border BotaoPadrao(string texto, Action<object?, TappedEventArgs> acao)
+        {
+            var evento = new TapGestureRecognizer();
+            evento.Tapped += (s, a) => acao?.Invoke(s, a);
+
+            return new Border
+            {
+                Padding = 2,
+                StrokeThickness = 6,
+                Stroke = Color.FromRgba("#07b574"),
+                BackgroundColor = Color.FromRgba("#082319"),
+                StrokeShape = new RoundRectangle
+                {
+                    CornerRadius = new CornerRadius(22)
+                },
+                Content = new Button
+                {
+                    BackgroundColor = Colors.Transparent,
+                    Text = texto,
+                    TextColor = Color.FromRgba("#07b574"),
+                    FontFamily = "CyGroteskWideBold",
+                    FontAttributes = FontAttributes.Bold,
+                    FontSize = 25,
+                    GestureRecognizers = { evento }
                 }
             };
         }

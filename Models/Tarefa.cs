@@ -5,12 +5,11 @@ namespace Notestation.Models
 {
     public partial class Tarefa : ObservableObject
     {
-        public string Id { get; private set; }
+        public string Id { get; init; }
         [ObservableProperty]
-        //[field:JsonPropertyName("descricao"), JsonInclude]
         public partial string Descricao { get; set; } = string.Empty;
         [ObservableProperty]
-        //[field: JsonPropertyName("concluida"), JsonInclude]
+     
         public partial bool Concluida { get; set; } = false;
 
         public Tarefa(string descricaoInicial = "Criar uma tarefa")

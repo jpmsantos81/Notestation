@@ -13,7 +13,7 @@ public partial class StateService
     public Action? ListaFoiAtualizada;
     public bool _foiCarregado = false;
 
-    private static readonly CardDaTarefa _cardInicio = new CardDaTarefa("Apresentação do TarefaCard", "Junte suas tarefas\norganize-as em uma lista\ne as conclua")
+    private static readonly CardDaTarefa _cardInicio = new CardDaTarefa("Apresentação do TaskCard", "Junte suas tarefas\norganize-as em uma lista\ne as conclua")
     {
         Mutavel = false
     };
@@ -208,10 +208,10 @@ public partial class StateService
             if (resultado != null)
             {
                 string nomeArquivo = resultado.FileName;
-                string caminhoCompleto = resultado.FullPath;
 
                 using Stream fluxoDados = await resultado.OpenReadAsync();
                 var data = await JsonSerializer.DeserializeAsync<Dados>(fluxoDados);
+
                 if(data != null)
                 {
                     await EscreverNoArquivoAsync(data, CaminhoDoArquivo());
@@ -223,7 +223,7 @@ public partial class StateService
         }
         catch (Exception ex)
         {
-            await Shell.Current.DisplayAlertAsync("Erro", $"Falha ao abrir arquivo: {ex.Message}", "OK");
+            await Shell.Current.DisplayAlertAsync("Erro", $"Falha ao abrir arquivo:\n{ex.Message}", "OK");
         }
     }
 

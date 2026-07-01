@@ -42,7 +42,7 @@
             HorizontalOptions="End"
             Scale="0.4">
             <Image.GestureRecognizers>
-                <TapGestureRecognizer Tapped="AdicionarCard"/>
+                <TapGestureRecognizer Command="{Binding AdicionarCardCommand}"/>
             </Image.GestureRecognizers>
         </Image>
         <!-- Fim da Barra de navegação -->
@@ -66,14 +66,14 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="Models:CardDaTarefa">
                     <Border
-                    BackgroundColor="#ff7a28"
+                    BackgroundColor="{Binding Tema.FundoDaDescricao}"
                     StrokeThickness="0"
                     Padding="0,0,0,15"
                     StrokeShape="RoundRectangle 23">
                         <VerticalStackLayout>
                             
                             <Border
-                            BackgroundColor="#fffcf3"
+                            BackgroundColor="{Binding Tema.FundoDoTitulo}"
                             StrokeThickness="0"
                             Padding="10"
                             StrokeShape="RoundRectangle 23">
@@ -84,7 +84,7 @@
                                 LineBreakMode="TailTruncation"
                                 FontFamily="CyGroteskWideBold"
                                 FontAttributes="Bold"
-                                TextColor="#082319"/>
+                                TextColor="{Binding Tema.LetraDoTitulo}"/>
                             </Border>
 
                             <Label
@@ -94,7 +94,7 @@
                             FontSize="16"
                             MaxLines="6"
                             FontFamily="OpenSansRegular"
-                            TextColor="#4c3120"
+                            TextColor="{Binding Tema.LetraDaDescricao}"
                             LineBreakMode="WordWrap"
                             VerticalOptions="Start"/>
 

@@ -12,7 +12,9 @@ namespace Notestation.Models
         public partial string Titulo { get; set; }
         [ObservableProperty]
         public partial string Descricao { get; set; }
-        public string Id { get; }
+        [ObservableProperty]
+        public partial TemaTaskCard Tema { get; set; } = TemaTaskCard.TemasPadroes()["PadraoLaranja"];
+        public string Id { get; init; }
         public bool Mutavel { get; set; } = true;
         public CardDaTarefa(string titulo, string descricao = "...")
         {

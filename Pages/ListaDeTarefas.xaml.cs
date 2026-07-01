@@ -35,13 +35,6 @@ public partial class ListaDeTarefas : ContentPage
         ((IDisposable)viewModel).Dispose();
     }
 
-    private async void AdicionarCard(object sender, TappedEventArgs e)
-    {
-        await App.StateService.AdicionarCardAsync(new CardDaTarefa("teste") { Tarefas={new Tarefa() } });
-        // StateService.AdicionarCard(new Models.CardDaTarefa("Tarefaa", "Id do negócio"));
-        // await Shell.Current.CurrentPage.ShowPopupAsync(new NovaTarefaPopup());
-    }
-
     private async void Voltar(object sender, TappedEventArgs e)
     {
         await Shell.Current.GoToAsync("..");

@@ -48,7 +48,7 @@ public partial class ConfiguracoesPopup : Popup
                             ImagemBotao("nuvem_icon.png",  async (s,a) => 
                             {
                                 await CloseAsync();
-                                await MostrarPopupAsync(PopupPadrao(10, EntryPadrao(out _, new(10,5))));
+                                await MostrarPopupAsync(PopupPadrao(out _, 10, TituloLabel("Testes Maui"),InputPadrao(out _, new(10,5))));
                             },
                             t,t),
                             ImagemBotao("delete_icon.png", async (s,a) => await App.StateService.LimparDadosLocais(), t,t)
