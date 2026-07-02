@@ -8,6 +8,8 @@ namespace Notestation.Services;
 public partial class StateService
 {
     public ObservableCollection<CardDaTarefa> Cards { get; } = [];
+    public ObservableCollection<TemaTaskCard> TemasTaskCard { get; } = [];
+    public Dictionary<string, TemaTaskCard> DicionarioTemasTaskCard { get; }
     public Action<CardDaTarefa>? CardFoiSalvo;
     public Action<CardDaTarefa>? CardFoiRemovido;
     public Action? ListaFoiAtualizada;
@@ -22,6 +24,7 @@ public partial class StateService
     {
         _cardInicio.Tarefas.Add(new Tarefa("Concluir a tarefa abaixo"));
         _cardInicio.Tarefas.Add(new Tarefa());
+        DicionarioTemasTaskCard = TemaTaskCard.TemasPadroes();
     }
 
     public static string CaminhoDoArquivo()
@@ -36,6 +39,7 @@ public partial class StateService
     private class Dados
     {
         public List<CardDaTarefa> CardsSalvos { get; set; } = new List<CardDaTarefa>();
+        public Dictionary<string, TemaTaskCard> TemasSalvos { get; set; } = new Dictionary<string, TemaTaskCard>();
     }
 
     private async Task<bool> SalvarEstadoAsync()
@@ -44,7 +48,8 @@ public partial class StateService
 
         var dados = new Dados
         {
-            CardsSalvos = [.. Cards.Where(c => c.Mutavel)]
+            CardsSalvos = [.. Cards.Where(c => c.Mutavel)],
+            TemasSalvos = DicionarioTemasTaskCard.Where(kvp => kvp.Value.Mutavel).ToDictionary()
         };
 
         try
@@ -75,13 +80,13 @@ public partial class StateService
         if (_foiCarregado) return true;
         Cards.Add(_cardInicio);
         CardFoiSalvo?.Invoke(_cardInicio);
-
+        
         string caminho = CaminhoDoArquivo();
 
         if (!File.Exists(caminho))
         {
 #if DEBUG
-            await Shell.Current.DisplayAlertAsync("Caminho", "não existe", "OK"); 
+            await Shell.Current.DisplayAlertAsync("Caminho", "não existe", "OK");
 #endif
             _foiCarregado = true;
             return true;
@@ -95,10 +100,14 @@ public partial class StateService
             var dados = JsonSerializer.Deserialize<Dados>(json);
             if (dados == null)
                 return false;
-            
+
             foreach (var card in dados.CardsSalvos)
                 Cards.Add(card);
-
+            foreach (var tema in dados.TemasSalvos)
+            {
+                TemasTaskCard.Add(tema.Value);
+                DicionarioTemasTaskCard[tema.Key] = tema.Value;
+            }
             ListaFoiAtualizada?.Invoke();
             await SalvarEstadoAsync();
         }
@@ -118,12 +127,14 @@ public partial class StateService
 
     public async Task LimparDadosLocais()
     {
-        if(File.Exists(CaminhoDoArquivo()))
+        if (File.Exists(CaminhoDoArquivo()))
         {
             File.Delete(CaminhoDoArquivo());
             //popup de confirmação
             App.StateService._foiCarregado = false;
             Cards.Clear();
+            TemasTaskCard.Clear();
+            DicionarioTemasTaskCard.Clear();
             await Shell.Current.DisplayAlertAsync("Dados", "Todos os dados desse dispositivo foram excluídos", "Ok");
         }
         else
@@ -212,11 +223,11 @@ public partial class StateService
                 using Stream fluxoDados = await resultado.OpenReadAsync();
                 var data = await JsonSerializer.DeserializeAsync<Dados>(fluxoDados);
 
-                if(data != null)
+                if (data != null)
                 {
                     await EscreverNoArquivoAsync(data, CaminhoDoArquivo());
                     _foiCarregado = false;
-                    
+
                     await Shell.Current.DisplayAlertAsync($"Sucesso em Carregar {nomeArquivo}", JsonSerializer.Serialize(data), "OK");
                 }
             }
@@ -227,19 +238,20 @@ public partial class StateService
         }
     }
 
-    public async Task ExportarDadosAsync()
+    public static async Task ExportarDadosAsync()
     {
         try
-        {    using var streamOrigem = File.OpenRead(CaminhoDoArquivo());
+        {
+            using var streamOrigem = File.OpenRead(CaminhoDoArquivo());
             var resultado = await FileSaver.Default.SaveAsync("dados_notestation.json", streamOrigem, CancellationToken.None);
 
             if (resultado.IsSuccessful)
                 await Shell.Current.DisplayAlertAsync("Dados", $"Seus dados foram salvos com sucesso em {resultado.FilePath}.", "OK");
             else await Shell.Current.DisplayAlertAsync("Dados", "Seus dados não foram exportados.", "OK");
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
-            if(ex.Message == $"Could not find file '{CaminhoDoArquivo()}'.")
+            if (ex.Message == $"Could not find file '{CaminhoDoArquivo()}'.")
                 await Shell.Current.DisplayAlertAsync("Dados", "Não há dados salvos para serem exportados.", "OK");
             else await Shell.Current.DisplayAlertAsync("Erro ao exportar os dados salvos", ex.Message, "OK");
         }

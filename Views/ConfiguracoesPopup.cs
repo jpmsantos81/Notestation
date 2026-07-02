@@ -44,11 +44,11 @@ public partial class ConfiguracoesPopup : Popup
                         },
                         [
                             ImagemBotao("import_icon.png", async (s, a) => await App.StateService.EscolherArquivoParaCarregar(), t, t),
-                            ImagemBotao("export_icon.png", async (s,a) => await App.StateService.ExportarDadosAsync(), t,t),
+                            ImagemBotao("export_icon.png", async (s,a) => await Services.StateService.ExportarDadosAsync(), t,t),
                             ImagemBotao("nuvem_icon.png",  async (s,a) => 
                             {
                                 await CloseAsync();
-                                await MostrarPopupAsync(PopupPadrao(out _, 10, TituloLabel("Testes Maui"),InputPadrao(out _, new(10,5))));
+                                await MostrarPopupAsync(PopupPadrao(vsl: out _, 10, TituloLabel("Testes Maui"),InputPadrao(out _, new(10,5))));
                             },
                             t,t),
                             ImagemBotao("delete_icon.png", async (s,a) => await App.StateService.LimparDadosLocais(), t,t)

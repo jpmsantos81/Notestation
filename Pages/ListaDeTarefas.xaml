@@ -69,7 +69,7 @@
                     BackgroundColor="{Binding Tema.FundoDaDescricao}"
                     StrokeThickness="0"
                     Padding="0,0,0,15"
-                    StrokeShape="RoundRectangle 23">
+                    StrokeShape="RoundRectangle 26">
                         <VerticalStackLayout>
                             
                             <Border

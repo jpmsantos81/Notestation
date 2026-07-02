@@ -43,6 +43,35 @@ namespace Notestation.Views
 
             return p;
         }
+        public static Popup PopupPadrao(out HorizontalStackLayout hsl, double spacing = 10, params View[] views)
+        {
+            hsl = new HorizontalStackLayout
+            {
+               Spacing = spacing
+            };
+
+            var p = new Popup
+            {
+                BackgroundColor = Colors.Transparent,
+                Content = new Border
+                {
+                    Margin = 0,
+                    Padding = 20,
+                    StrokeThickness = 0,
+                    BackgroundColor = Color.FromRgba("#13513a"),
+                    StrokeShape = new RoundRectangle
+                    {
+                        CornerRadius = new CornerRadius(25)
+                    },
+                    Content = hsl
+                }
+            };
+
+            foreach (var view in views)
+                hsl.Add(view);
+
+            return p;
+        }
 
         /// <param name="padding">Espaçamento da borda até o conteúdo. Padrão: new(10,5)</param>
         public static Border InputPadrao(out Editor editor, Thickness padding, string placeholder = "", int largura = 20)
@@ -172,6 +201,57 @@ namespace Notestation.Views
             };
         }
 
+        public static Border CoreTaskCard(out Border borderTitulo, out Label lblTitulo, out Label lblDescricao)
+        {
+            lblTitulo = new Label
+            {
+                FontSize = 32,
+                FontFamily = "CyGroteskWideBold",
+                FontAttributes = FontAttributes.Bold,
+                Text = "Titulo",
+                LineBreakMode = LineBreakMode.TailTruncation,
+            };
+
+            lblDescricao = new Label
+            {
+                FontSize = 16,
+                FontFamily = "OpenSansRegular",
+                Text = "Descrição do TaskCard",
+                Margin = new Thickness(10, 5),
+                LineBreakMode= LineBreakMode.WordWrap,
+                VerticalOptions = LayoutOptions.Start,
+            };
+
+            borderTitulo = new Border
+            {
+                StrokeThickness = 0,
+                Padding = 10,
+                Content = lblTitulo,
+                StrokeShape = new RoundRectangle
+                {
+                    CornerRadius = new CornerRadius(23)
+                },
+            };
+
+            var borderPrincipal = new Border
+            {
+                StrokeThickness = 0,
+                StrokeShape = new RoundRectangle
+                {
+                    CornerRadius = new CornerRadius(26)
+                },
+                Content = new VerticalStackLayout
+                {
+                    Children =
+                    {
+                        borderTitulo,
+                        lblDescricao
+                    }
+                }
+            };
+
+            return borderPrincipal;
+        }
         public static Grid GridAutomatico(Grid g, params View[] view)
         {
             g.Clear();

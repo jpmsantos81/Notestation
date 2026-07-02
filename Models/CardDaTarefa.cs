@@ -13,7 +13,7 @@ namespace Notestation.Models
         [ObservableProperty]
         public partial string Descricao { get; set; }
         [ObservableProperty]
-        public partial TemaTaskCard Tema { get; set; } = TemaTaskCard.TemasPadroes()["PadraoLaranja"];
+        public partial TemaTaskCard Tema { get; set; }
         public string Id { get; init; }
         public bool Mutavel { get; set; } = true;
         public CardDaTarefa(string titulo, string descricao = "...")
@@ -21,13 +21,15 @@ namespace Notestation.Models
             Titulo = titulo;
             Descricao = descricao;
             Id = Guid.NewGuid().ToString();
+            Tema = TemaTaskCard.TemasPadroes().Values.ToArray()[Random.Shared.Next(0,TemaTaskCard.TemasPadroes().Count)];
         }
         [JsonConstructor]
-        private CardDaTarefa(string titulo, string descricao, string id)
+        private CardDaTarefa(string titulo, string descricao, string id, TemaTaskCard tema)
         {
             Id = id;
             Titulo = titulo;
             Descricao = descricao;
+            Tema = tema;
         }
     }
 }
