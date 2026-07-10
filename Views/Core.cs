@@ -14,7 +14,7 @@ namespace Notestation.Views
                 Shape = null
             });
         }
-        public static Popup PopupPadrao(out VerticalStackLayout vsl, double spacing = 10, params View[] views)
+        public static Popup PopupPadrao(out VerticalStackLayout vsl, double spacing = 600, params View[] views)
         {
             vsl = new VerticalStackLayout
             {
@@ -35,6 +35,42 @@ namespace Notestation.Views
                         CornerRadius = new CornerRadius(25)
                     },
                     Content = vsl
+                }
+            };
+
+            foreach (var view in views)
+                vsl.Add(view);
+
+            return p;
+        }
+        public static Popup PopupPadrao(out ScrollView scroll, out VerticalStackLayout vsl, double largura = 600, params View[] views)
+        {
+            vsl = new VerticalStackLayout
+            {
+                Spacing = 10
+            };
+
+            scroll = new ScrollView
+            {
+                Content = vsl,
+                HorizontalOptions = LayoutOptions.Center,
+                MaximumWidthRequest = largura
+            };
+
+            var p = new Popup
+            {
+                BackgroundColor = Colors.Transparent,
+                Content = new Border
+                {
+                    Margin = 0,
+                    Padding = 20,
+                    StrokeThickness = 0,
+                    BackgroundColor = Color.FromRgba("#13513a"),
+                    StrokeShape = new RoundRectangle
+                    {
+                        CornerRadius = new CornerRadius(25)
+                    },
+                    Content = scroll
                 }
             };
 
@@ -79,7 +115,6 @@ namespace Notestation.Views
             editor = new Editor
             {
                 Opacity = 100,
-
                 TextColor = Color.FromRgba("#13513a"),
                 FontAttributes = FontAttributes.Bold,
                 FontSize = 26,
@@ -148,6 +183,14 @@ namespace Notestation.Views
                 }
             };
         }
+        public static Border TituloLabel(out Label label, string texto, int tamanho = 26, string corFundo = "#082319", string corLetra = "#fffbf0")
+        {
+            var border = TituloLabel(texto, tamanho, corFundo, corLetra);
+            if(border.Content is Label l)
+                label = l;
+            else label = new Label();
+            return border;
+        }
         public static Border BotaoPadrao(string texto, Action<object?, TappedEventArgs> acao)
         {
             var evento = new TapGestureRecognizer();
@@ -208,18 +251,20 @@ namespace Notestation.Views
                 FontSize = 32,
                 FontFamily = "CyGroteskWideBold",
                 FontAttributes = FontAttributes.Bold,
-                Text = "Titulo",
+                Text = "Titulo do card",
                 LineBreakMode = LineBreakMode.TailTruncation,
+                MaxLines = 1
             };
 
             lblDescricao = new Label
             {
                 FontSize = 16,
                 FontFamily = "OpenSansRegular",
-                Text = "Descrição do TaskCard",
+                Text = "Descrição do card",
                 Margin = new Thickness(10, 5),
                 LineBreakMode= LineBreakMode.WordWrap,
                 VerticalOptions = LayoutOptions.Start,
+                MaxLines = 3
             };
 
             borderTitulo = new Border

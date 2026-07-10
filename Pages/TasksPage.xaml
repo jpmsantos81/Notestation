@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Notestation.TasksPage"
+             xmlns:Models="clr-namespace:Notestation.Models"
+             xmlns:vm="clr-namespace:Notestation.Viewmodels"
+             Title="TasksPage"
+             Padding="0"
+             BackgroundColor="#082319"
+             x:DataType="vm:TasksPageViewModel">
+    <Grid ColumnDefinitions="*,3*,*"
+        RowDefinitions="*,4*"
+        Padding="0">
+        <!-- Barra de navegação -->
+        <Image 
+            Grid.Row="0" Grid.Column="0"
+            Margin="0,7"
+            Source="seta_voltar.png"
+            Aspect="AspectFit"
+            VerticalOptions="Start"
+            HorizontalOptions="Start"
+            Scale="0.4">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Tapped="Voltar"/>
+            </Image.GestureRecognizers>
+        </Image>
+        <Image 
+            Grid.Row="0" Grid.Column="1"
+            Margin="0"
+            Source="titulo_listas.png"
+            Aspect="AspectFit"
+            VerticalOptions="Start"
+            HorizontalOptions="Center"
+            Scale="0.8"/>
+        <Image
+            Grid.Row="0" Grid.Column="2"
+            Source="add_icon.png"
+            Margin="0"
+            Aspect="AspectFit"
+            VerticalOptions="Start"
+            HorizontalOptions="End"
+            Scale="0.4">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Tapped="AdicionarTarefa"/>
+            </Image.GestureRecognizers>
+        </Image>
+        <!-- Conteúdo -->
+        <CollectionView
+            Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+            Margin="40,10"
+            ItemsSource="{Binding Card.Tarefas}"
+            SelectionMode="None">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout 
+                    Orientation="Vertical"
+                    ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="Models:Tarefa">
+                    <Border
+                        BackgroundColor="#F0F0F0"
+                        StrokeThickness="1"
+                        Padding="10"
+                        StrokeShape="RoundRectangle 10"
+                        Stroke="#CCCCCC">
+                        <HorizontalStackLayout>
+                            <CheckBox
+                                IsChecked="{Binding Concluida}"
+                                Scale="1.2"/>
+                            <Label
+                                Text="{Binding Descricao}"
+                                FontSize="16"
+                                VerticalOptions="Center"
+                                FontFamily="OpenSansRegular"/>
+                        </HorizontalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

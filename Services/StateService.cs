@@ -9,7 +9,7 @@ public partial class StateService
 {
     public ObservableCollection<CardDaTarefa> Cards { get; } = [];
     public ObservableCollection<TemaTaskCard> TemasTaskCard { get; } = [];
-    public Dictionary<string, TemaTaskCard> DicionarioTemasTaskCard { get; }
+    public Dictionary<string, TemaTaskCard> DicionarioTemasTaskCard { get; } = [];
     public Action<CardDaTarefa>? CardFoiSalvo;
     public Action<CardDaTarefa>? CardFoiRemovido;
     public Action? ListaFoiAtualizada;
@@ -24,7 +24,6 @@ public partial class StateService
     {
         _cardInicio.Tarefas.Add(new Tarefa("Concluir a tarefa abaixo"));
         _cardInicio.Tarefas.Add(new Tarefa());
-        DicionarioTemasTaskCard = TemaTaskCard.TemasPadroes();
     }
 
     public static string CaminhoDoArquivo()
@@ -39,7 +38,7 @@ public partial class StateService
     private class Dados
     {
         public List<CardDaTarefa> CardsSalvos { get; set; } = new List<CardDaTarefa>();
-        public Dictionary<string, TemaTaskCard> TemasSalvos { get; set; } = new Dictionary<string, TemaTaskCard>();
+        public List<TemaTaskCard> TemasSalvos { get; set; } = new List<TemaTaskCard>();
     }
 
     private async Task<bool> SalvarEstadoAsync()
@@ -49,12 +48,16 @@ public partial class StateService
         var dados = new Dados
         {
             CardsSalvos = [.. Cards.Where(c => c.Mutavel)],
-            TemasSalvos = DicionarioTemasTaskCard.Where(kvp => kvp.Value.Mutavel).ToDictionary()
+            TemasSalvos = [.. DicionarioTemasTaskCard.Values.Where(t => t.Mutavel)]
         };
 
         try
         {
-            var json = JsonSerializer.Serialize(dados);
+            var options = new JsonSerializerOptions
+            {
+                Converters = { new CardDaTarefaJsonConverter() }
+            };
+            var json = JsonSerializer.Serialize(dados, options);
             string caminho = await EscreverNoArquivoAsync(json, CaminhoDoArquivo());
 
             json = await File.ReadAllTextAsync(caminho);
@@ -80,7 +83,12 @@ public partial class StateService
         if (_foiCarregado) return true;
         Cards.Add(_cardInicio);
         CardFoiSalvo?.Invoke(_cardInicio);
-        
+
+        foreach (var tema in TemaTaskCard.TemasPadroes())
+        {
+            DicionarioTemasTaskCard[tema.Value.Id] = tema.Value;
+            TemasTaskCard.Add(tema.Value);
+        }
         string caminho = CaminhoDoArquivo();
 
         if (!File.Exists(caminho))
@@ -97,7 +105,11 @@ public partial class StateService
             await Shell.Current.DisplayAlertAsync("Caminho", caminho, "OK");
 #endif
             var json = await File.ReadAllTextAsync(caminho);
-            var dados = JsonSerializer.Deserialize<Dados>(json);
+            var options = new JsonSerializerOptions
+            {
+                Converters = { new CardDaTarefaJsonConverter() }
+            };
+            var dados = JsonSerializer.Deserialize<Dados>(json, options);
             if (dados == null)
                 return false;
 
@@ -105,8 +117,8 @@ public partial class StateService
                 Cards.Add(card);
             foreach (var tema in dados.TemasSalvos)
             {
-                TemasTaskCard.Add(tema.Value);
-                DicionarioTemasTaskCard[tema.Key] = tema.Value;
+                TemasTaskCard.Add(tema);
+                DicionarioTemasTaskCard[tema.Id] = tema;
             }
             ListaFoiAtualizada?.Invoke();
             await SalvarEstadoAsync();
@@ -117,7 +129,7 @@ public partial class StateService
 #endif
         {
 #if DEBUG
-            await Shell.Current.DisplayAlertAsync("erro", ex.Message, "OK");
+            await Shell.Current.DisplayAlertAsync("Erro ao carregar os dados", ex.Message, "OK");
 #endif
             return false;
         }

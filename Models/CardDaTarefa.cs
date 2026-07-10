@@ -12,24 +12,40 @@ namespace Notestation.Models
         public partial string Titulo { get; set; }
         [ObservableProperty]
         public partial string Descricao { get; set; }
-        [ObservableProperty]
-        public partial TemaTaskCard Tema { get; set; }
+        [JsonIgnore]
+        public TemaTaskCard Tema { get; set; }
+        [JsonPropertyName("Tema")]
+        public string TemaId { get; set; } = string.Empty;
         public string Id { get; init; }
         public bool Mutavel { get; set; } = true;
-        public CardDaTarefa(string titulo, string descricao = "...")
+        public CardDaTarefa(string titulo, string descricao = "...", TemaTaskCard?  tema = null)
         {
             Titulo = titulo;
             Descricao = descricao;
             Id = Guid.NewGuid().ToString();
-            Tema = TemaTaskCard.TemasPadroes().Values.ToArray()[Random.Shared.Next(0,TemaTaskCard.TemasPadroes().Count)];
+            if(tema != null) Tema = tema;
+            else Tema = TemaTaskCard.TemasPadroes().Values.ToArray()[Random.Shared.Next(0,TemaTaskCard.TemasPadroes().Count)];
+            TemaId = Tema.Id;
         }
         [JsonConstructor]
-        private CardDaTarefa(string titulo, string descricao, string id, TemaTaskCard tema)
+        private CardDaTarefa(string titulo, string descricao, string id, string tema)
         {
             Id = id;
             Titulo = titulo;
             Descricao = descricao;
-            Tema = tema;
+            TemaId = tema;
+
+            // Buscar o tema pelo ID no dicionário de temas
+            var temaEncontrado = App.StateService.DicionarioTemasTaskCard.Values.FirstOrDefault(t => t.Id == tema);
+            if (temaEncontrado != null)
+            {
+                Tema = temaEncontrado;
+            }
+            else
+            {
+                // Se não encontrar, usar um tema padrão
+                Tema = TemaTaskCard.TemasPadroes().Values.First();
+            }
         }
     }
 }

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Notestation.TemasSelectPage"
+             xmlns:Models="clr-namespace:Notestation.Models"
+             xmlns:local="clr-namespace:Notestation"
+             x:DataType="local:TemasSelectPage"
+             Title="TemasSelectPage">
+    <Grid ColumnDefinitions="*,3*,*"
+       RowDefinitions="*,4*"
+       Padding="0">
+        <!-- Inicio da Barra de navegação -->
+        <Image 
+         Grid.Row="0" Grid.Column="0"
+         Margin="0,7"
+         Source="seta_voltar.png"
+         Aspect="AspectFit"
+         VerticalOptions="Start"
+         HorizontalOptions="Start"
+         Scale="0.4">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Tapped="Voltar"/>
+            </Image.GestureRecognizers>
+        </Image>
+        <Image 
+         Grid.Row="0" Grid.Column="1"
+         Margin="0"
+         Source="titulo_listas.png"
+         Aspect="AspectFit"
+         VerticalOptions="Start"
+         HorizontalOptions="Center"
+         Scale="0.8"/>
+        <!-- Fim da Barra de navegação -->
+        <!-- Inicio do conteúdo -->
+        <CollectionView
+         Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+         Margin="20,10"
+         ItemsSource="{Binding Temas}"
+         SelectionMode="None"
+         ItemsUpdatingScrollMode="KeepScrollOffset">
+
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout 
+             Orientation="Vertical"
+             Span="{OnIdiom Desktop='2', Tablet='2', TV='3'}"
+             HorizontalItemSpacing="20"
+             VerticalItemSpacing="15"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="Models:TemaTaskCard">
+                    <Border
+                 BackgroundColor="{Binding FundoDaDescricao}"
+                 StrokeThickness="0"
+                 Padding="0,0,0,15"
+                 StrokeShape="RoundRectangle 26">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer 
+                            NumberOfTapsRequired="2"
+                            Tapped="OnCliqueDuplo"
+                            CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout>
+
+                            <Border
+                                BackgroundColor="{Binding FundoDoTitulo}"
+                                StrokeThickness="0"
+                                Padding="10"
+                                StrokeShape="RoundRectangle 23">
+                                <Label
+                                    Text="{Binding Nome}"
+                                    FontSize="32"
+                                    MaxLines="1"
+                                    LineBreakMode="TailTruncation"
+                                    FontFamily="CyGroteskWideBold"
+                                    FontAttributes="Bold"
+                                    TextColor="{Binding LetraDoTitulo}"/>
+                            </Border>
+
+                            <Label
+                         Margin="10,5"
+                         HorizontalTextAlignment="Start"
+                         Text="Escolha o tema preferido clicando duas vezes sobre ele"
+                         FontSize="16"
+                         MaxLines="6"
+                         FontFamily="OpenSansRegular"
+                         TextColor="{Binding LetraDaDescricao}"
+                         LineBreakMode="WordWrap"
+                         VerticalOptions="Start"/>
+
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <!-- Fim do conteúdo -->
+    </Grid>
+</ContentPage>

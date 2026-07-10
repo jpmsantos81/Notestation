@@ -51,8 +51,7 @@
             Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
             Margin="20,10"
             ItemsSource="{Binding Cards}"
-            SelectionMode="Single"
-            ItemSizingStrategy="MeasureFirstItem"
+            SelectionMode="None"
             ItemsUpdatingScrollMode="KeepScrollOffset">
                 
             <CollectionView.ItemsLayout>
@@ -70,6 +69,14 @@
                     StrokeThickness="0"
                     Padding="0,0,0,15"
                     StrokeShape="RoundRectangle 26">
+                        
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer 
+                            NumberOfTapsRequired="2"
+                            Tapped="OnCliqueDuplo"
+                            CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                            
                         <VerticalStackLayout>
                             
                             <Border

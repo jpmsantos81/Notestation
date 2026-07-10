@@ -11,7 +11,6 @@ namespace Notestation
         {
             InitializeComponent();
             BindingContext = this;
-            //Shell.Current.Window.SizeChanged += (x, y) => Tamanho.Text = $"x:{(int)Shell.Current.Window.Width} y:{(int)Shell.Current.Window.Height}";
         }
 
         private async void IrParaListas(object sender, TappedEventArgs e)
