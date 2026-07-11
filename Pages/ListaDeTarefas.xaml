@@ -117,6 +117,8 @@
             Color="#e1fcee"
             HorizontalOptions="Center"
             VerticalOptions="Center"
-            Scale="5"/>
+            Scale="5"
+            IsEnabled="False"
+            IsRunning="False"/>
     </Grid>
 </ContentPage>

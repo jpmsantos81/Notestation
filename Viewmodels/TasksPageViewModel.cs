@@ -2,6 +2,8 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Notestation.Models;
 using Notestation.Services;
+using System.ComponentModel;
+using static Notestation.Views.Core;
 
 namespace Notestation.Viewmodels;
 
@@ -21,13 +23,30 @@ public partial class TasksPageViewModel : ObservableObject
 
     partial void OnCardIdChanged(string value)
     {
-        // Buscar o card na coleção do StateService usando o ID
         if (!string.IsNullOrEmpty(value))
         {
-            var foundCard = _stateService.Cards.FirstOrDefault(c => c.Id == value);
-            if (foundCard != null)
+            var cardEncontrado = _stateService.Cards.FirstOrDefault(c => c.Id == value);
+            if (cardEncontrado != null)
             {
-                Card = foundCard;
+                Card = cardEncontrado;
+            }
+        }
+    }
+
+    [RelayCommand]
+    public void OnCheckChanged(Tarefa tarefa)
+    {
+        if (tarefa != null)
+        {
+            if(tarefa.Concluida)
+            {
+                
+            }
+            else
+            {
+                // A tarefa foi desmarcada como concluída
+                // Aqui você pode adicionar a lógica para lidar com a tarefa não concluída
+                // Por exemplo, você pode atualizar o estado da tarefa no banco de dados ou em uma lista
             }
         }
     }
@@ -41,8 +60,12 @@ public partial class TasksPageViewModel : ObservableObject
     [RelayCommand]
     public async Task AdicionarTarefa()
     {
-        var novaTarefa = new Tarefa();
-        Card.Tarefas.Add(novaTarefa);
+        Card.Tarefas.Add(new Tarefa("Nova Tarefa"));
+        //var popup = PopupPadrao(scroll: out _, out var vsl, 580,
+        //    [
+        //    TituloLabel("ADICIONAR TASK"),
+
+        //    ]);
     }
 
     public void Dispose()

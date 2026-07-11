@@ -297,6 +297,45 @@ namespace Notestation.Views
 
             return borderPrincipal;
         }
+
+        public static Border CoreTask()
+        {
+            var borderPrincipal = new Border
+            {
+                StrokeThickness = 0,
+                StrokeShape = new RoundRectangle
+                {
+                    CornerRadius = new CornerRadius(26)
+                },
+                Content = new VerticalStackLayout
+                {
+                    Children =
+                    {
+                        new Label
+                        {
+                            FontSize = 32,
+                            FontFamily = "CyGroteskWideBold",
+                            FontAttributes = FontAttributes.Bold,
+                            Text = "Titulo do card",
+                            LineBreakMode = LineBreakMode.TailTruncation,
+                            MaxLines = 1
+                        },
+                        new Label
+                        {
+                            FontSize = 16,
+                            FontFamily = "OpenSansRegular",
+                            Text = "Descrição do card",
+                            Margin = new Thickness(10, 5),
+                            LineBreakMode= LineBreakMode.WordWrap,
+                            VerticalOptions = LayoutOptions.Start,
+                            MaxLines = 3
+                        }
+                    }
+                }
+            };
+            return borderPrincipal;
+        }
+
         public static Grid GridAutomatico(Grid g, params View[] view)
         {
             g.Clear();

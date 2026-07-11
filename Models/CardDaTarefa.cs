@@ -44,8 +44,9 @@ namespace Notestation.Models
             else
             {
                 // Se não encontrar, usar um tema padrão
-                Tema = TemaTaskCard.TemasPadroes().Values.First();
+                Tema = TemaTaskCard.TemasPadroes().Values.ToArray()[Random.Shared.Next(0, TemaTaskCard.TemasPadroes().Count)];
             }
+            TemaId = Tema.Id;
         }
     }
 }

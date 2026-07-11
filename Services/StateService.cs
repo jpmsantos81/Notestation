@@ -10,6 +10,7 @@ public partial class StateService
     public ObservableCollection<CardDaTarefa> Cards { get; } = [];
     public ObservableCollection<TemaTaskCard> TemasTaskCard { get; } = [];
     public Dictionary<string, TemaTaskCard> DicionarioTemasTaskCard { get; } = [];
+    public Dictionary<string, TemaTask> DicionarioTemasTask { get; } = [];
     public Action<CardDaTarefa>? CardFoiSalvo;
     public Action<CardDaTarefa>? CardFoiRemovido;
     public Action? ListaFoiAtualizada;
@@ -38,7 +39,8 @@ public partial class StateService
     private class Dados
     {
         public List<CardDaTarefa> CardsSalvos { get; set; } = new List<CardDaTarefa>();
-        public List<TemaTaskCard> TemasSalvos { get; set; } = new List<TemaTaskCard>();
+        public List<TemaTaskCard> TemasCardSalvos { get; set; } = new List<TemaTaskCard>();
+        public List<TemaTask> TemasTaskSalvos { get; set; } = new List<TemaTask>();
     }
 
     private async Task<bool> SalvarEstadoAsync()
@@ -48,7 +50,8 @@ public partial class StateService
         var dados = new Dados
         {
             CardsSalvos = [.. Cards.Where(c => c.Mutavel)],
-            TemasSalvos = [.. DicionarioTemasTaskCard.Values.Where(t => t.Mutavel)]
+            TemasCardSalvos = [.. DicionarioTemasTaskCard.Values.Where(t => t.Mutavel)],
+            TemasTaskSalvos = [.. DicionarioTemasTask.Values.Where(t => t.Mutavel)]
         };
 
         try
@@ -89,6 +92,11 @@ public partial class StateService
             DicionarioTemasTaskCard[tema.Value.Id] = tema.Value;
             TemasTaskCard.Add(tema.Value);
         }
+        foreach (var tema in TemaTask.TemasPadroes())
+        {
+            DicionarioTemasTask[tema.Value.Id] = tema.Value;
+        }
+
         string caminho = CaminhoDoArquivo();
 
         if (!File.Exists(caminho))
@@ -115,11 +123,14 @@ public partial class StateService
 
             foreach (var card in dados.CardsSalvos)
                 Cards.Add(card);
-            foreach (var tema in dados.TemasSalvos)
+            foreach (var tema in dados.TemasTaskSalvos)
+                DicionarioTemasTask[tema.Id] = tema;
+            foreach (var tema in dados.TemasCardSalvos)
             {
                 TemasTaskCard.Add(tema);
                 DicionarioTemasTaskCard[tema.Id] = tema;
             }
+            
             ListaFoiAtualizada?.Invoke();
             await SalvarEstadoAsync();
         }

@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="Notestation.TasksPage"
              xmlns:Models="clr-namespace:Notestation.Models"
              xmlns:vm="clr-namespace:Notestation.Viewmodels"
              Title="TasksPage"
              Padding="0"
              BackgroundColor="#082319"
-             x:DataType="vm:TasksPageViewModel">
+             x:DataType="vm:TasksPageViewModel"
+             x:Name="Page">
     <Grid ColumnDefinitions="*,3*,*"
         RowDefinitions="*,4*"
         Padding="0">
@@ -66,7 +68,14 @@
                         <HorizontalStackLayout>
                             <CheckBox
                                 IsChecked="{Binding Concluida}"
-                                Scale="1.2"/>
+                                Scale="1">
+                                <CheckBox.Behaviors>
+                                    <toolkit:EventToCommandBehavior
+                                            EventName="CheckedChanged"
+                                            Command="{Binding BindingContext.CheckChangedCommand, Source={x:Reference Page}}"
+                                            CommandParameter="{Binding .}" />
+                                </CheckBox.Behaviors>
+                            </CheckBox>
                             <Label
                                 Text="{Binding Descricao}"
                                 FontSize="16"
