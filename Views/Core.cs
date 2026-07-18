@@ -350,7 +350,7 @@ namespace Notestation.Views
                 }
             };
 
-            //tava mexendo aqui, descrição com mais linhas e os negócio tudo
+            //tava mexendo aqui, descrição com mais linhas e os negócio tudo 
             var layout = new VerticalStackLayout
             {
                 Children =
