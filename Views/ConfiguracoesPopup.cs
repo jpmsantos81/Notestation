@@ -54,14 +54,18 @@ public partial class ConfiguracoesPopup : Popup
                             ImagemBotao("nuvem_icon.png",  async (s,a) =>
                             {
                                 await CloseAsync();
-                                if(!App.StateService._foiCarregado)
-                                {
-                                    await Shell.Current.GoToAsync(nameof(ListaDeTarefas));
-                                    await Task.Delay(1000);
-                                    await Shell.Current.GoToAsync("..");
-                                    await Task.Delay(200);
-                                }
-                                await Shell.Current.GoToAsync(nameof(TemasSelectPage));
+                                //if(!App.StateService._foiCarregado)
+                                //{
+                                //    await Shell.Current.GoToAsync(nameof(ListaDeTarefas));
+                                //    await Task.Delay(1000);
+                                //    await Shell.Current.GoToAsync("..");
+                                //    await Task.Delay(200);
+                                //}
+                                //await Shell.Current.GoToAsync(nameof(TemasSelectPage));
+                                await MostrarPopupAsync(PopupPadrao(vsl: out _, 15,
+                                    InputPadrao(out _, new(10,5)),
+                                    CoreTask(out _, out _, out _)
+                                    ));
                             },
                             t,t),
                             ImagemBotao("delete_icon.png", async (s,a) => await App.StateService.LimparDadosLocais(), t,t)

@@ -52,6 +52,7 @@
             Margin="20,10"
             ItemsSource="{Binding Cards}"
             SelectionMode="None"
+            ItemSizingStrategy="MeasureAllItems"
             ItemsUpdatingScrollMode="KeepScrollOffset">
                 
             <CollectionView.ItemsLayout>

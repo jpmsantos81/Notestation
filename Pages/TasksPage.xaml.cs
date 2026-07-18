@@ -28,5 +28,4 @@ public partial class TasksPage : ContentPage
     {
         await _viewModel.AdicionarTarefaCommand.ExecuteAsync(null);
     }
-
 }

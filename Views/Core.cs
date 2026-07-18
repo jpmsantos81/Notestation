@@ -14,7 +14,7 @@ namespace Notestation.Views
                 Shape = null
             });
         }
-        public static Popup PopupPadrao(out VerticalStackLayout vsl, double spacing = 600, params View[] views)
+        public static Popup PopupPadrao(out VerticalStackLayout vsl, double spacing = 16, params View[] views)
         {
             vsl = new VerticalStackLayout
             {
@@ -83,7 +83,7 @@ namespace Notestation.Views
         {
             hsl = new HorizontalStackLayout
             {
-               Spacing = spacing
+                Spacing = spacing
             };
 
             var p = new Popup
@@ -186,7 +186,7 @@ namespace Notestation.Views
         public static Border TituloLabel(out Label label, string texto, int tamanho = 26, string corFundo = "#082319", string corLetra = "#fffbf0")
         {
             var border = TituloLabel(texto, tamanho, corFundo, corLetra);
-            if(border.Content is Label l)
+            if (border.Content is Label l)
                 label = l;
             else label = new Label();
             return border;
@@ -262,7 +262,7 @@ namespace Notestation.Views
                 FontFamily = "OpenSansRegular",
                 Text = "Descrição do card",
                 Margin = new Thickness(10, 5),
-                LineBreakMode= LineBreakMode.WordWrap,
+                LineBreakMode = LineBreakMode.WordWrap,
                 VerticalOptions = LayoutOptions.Start,
                 MaxLines = 3
             };
@@ -298,42 +298,77 @@ namespace Notestation.Views
             return borderPrincipal;
         }
 
-        public static Border CoreTask()
+        public static Border CoreTask(out Label descricao, out FontImageSource borda, out FontImageSource check)
         {
-            var borderPrincipal = new Border
+            descricao = new Label
             {
-                StrokeThickness = 0,
-                StrokeShape = new RoundRectangle
+                Text ="fbewffhbfdhhhshvdfjvjndvjjdbvbjcjbvdsjcnjdnvfnvbdnvhbdfbvdbhvbdbhvjdbjcndncdjbvdbcnbdnbvhbdvjdbvjdbbvdjc",
+                FontSize = 16,
+                FontFamily = "LeagueSpartan",
+                TextColor = Colors.Black,
+                VerticalOptions = LayoutOptions.Center
+            };
+
+            borda = new FontImageSource
+            {
+                FontFamily = "MaterialIconsNew",
+                Glyph = "\uE835",
+                Size = 256,
+                Color = Colors.Gray
+            };
+            check = new FontImageSource
+            {
+                FontFamily = "MaterialIconsNew",
+                Glyph = "\uE876",
+                Size = 256,
+                Color = Colors.LimeGreen
+            };
+
+            var bordaImg = new Image
+            {
+                Aspect = Aspect.AspectFit,
+                WidthRequest = 40,
+                HeightRequest = 40,
+                Source = borda
+            };
+
+            var checkImg = new Image
+            {
+                Aspect = Aspect.AspectFit,
+                WidthRequest = 35,
+                Opacity = 1,
+                Source = check
+            };
+
+            var gridCheck = new Grid
+            {
+                Margin = new Thickness(3, 0, 20, 0),
+                Children =
                 {
-                    CornerRadius = new CornerRadius(26)
-                },
-                Content = new VerticalStackLayout
-                {
-                    Children =
-                    {
-                        new Label
-                        {
-                            FontSize = 32,
-                            FontFamily = "CyGroteskWideBold",
-                            FontAttributes = FontAttributes.Bold,
-                            Text = "Titulo do card",
-                            LineBreakMode = LineBreakMode.TailTruncation,
-                            MaxLines = 1
-                        },
-                        new Label
-                        {
-                            FontSize = 16,
-                            FontFamily = "OpenSansRegular",
-                            Text = "Descrição do card",
-                            Margin = new Thickness(10, 5),
-                            LineBreakMode= LineBreakMode.WordWrap,
-                            VerticalOptions = LayoutOptions.Start,
-                            MaxLines = 3
-                        }
-                    }
+                    bordaImg,
+                    checkImg
                 }
             };
-            return borderPrincipal;
+
+            //tava mexendo aqui, descrição com mais linhas e os negócio tudo
+            var layout = new VerticalStackLayout
+            {
+                Children =
+                {
+                    new HorizontalStackLayout{gridCheck, descricao, }
+                }
+            };
+            return new Border
+            {
+                BackgroundColor = Colors.White,
+                StrokeThickness = 0,
+                Padding = 10,
+                StrokeShape = new RoundRectangle
+                {
+                    CornerRadius = 10
+                },
+                Content = layout
+            };
         }
 
         public static Grid GridAutomatico(Grid g, params View[] view)

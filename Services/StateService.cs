@@ -16,16 +16,10 @@ public partial class StateService
     public Action? ListaFoiAtualizada;
     public bool _foiCarregado = false;
 
-    private static readonly CardDaTarefa _cardInicio = new CardDaTarefa("Apresentação do TaskCard", "Junte suas tarefas\norganize-as em uma lista\ne as conclua")
+    private static readonly CardDaTarefa _cardInicio = new CardDaTarefa("Apresentação do TaskCard", "Junte suas tarefas\norganize-as em uma lista e as conclua.\nclique duas vezes para ver suas tarefas.")
     {
         Mutavel = false
     };
-
-    public StateService()
-    {
-        _cardInicio.Tarefas.Add(new Tarefa("Concluir a tarefa abaixo"));
-        _cardInicio.Tarefas.Add(new Tarefa());
-    }
 
     public static string CaminhoDoArquivo()
     {

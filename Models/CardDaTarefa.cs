@@ -36,7 +36,7 @@ namespace Notestation.Models
             TemaId = tema;
 
             // Buscar o tema pelo ID no dicionário de temas
-            var temaEncontrado = App.StateService.DicionarioTemasTaskCard.Values.FirstOrDefault(t => t.Id == tema);
+            var temaEncontrado = App.StateService.DicionarioTemasTaskCard.TryGetValue(tema, out var temaTaskCard) ? temaTaskCard : null;
             if (temaEncontrado != null)
             {
                 Tema = temaEncontrado;

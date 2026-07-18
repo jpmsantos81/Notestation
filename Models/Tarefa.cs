@@ -11,35 +11,52 @@ namespace Notestation.Models
         public partial string Descricao { get; set; } = string.Empty;
         [ObservableProperty]
         public partial bool Concluida { get; set; } = false;
-
         [JsonIgnore]
-        public TemaTask Tema { get; set; }
-        public string TemaId { get; set; } = string.Empty;
+        public double OpacidadeDoCheck => Concluida ? 1 : 0;
+        [JsonIgnore]
+        public TemaTask Tema => Concluida ? TemaCheck : TemaPrincipal;
+        [JsonIgnore]
+        public TemaTask TemaPrincipal { get; set; } = null!;
+        public string TemaPrincipalId { get; set; } = string.Empty;
+        [JsonIgnore]
+        public TemaTask TemaCheck { get; set; }
+        public string TemaCheckId { get; set; } = string.Empty;
 
-        public Tarefa(string descricaoInicial = "Criar uma tarefa", TemaTask? tema = null)
+        public Tarefa(string descricaoInicial = "Criar uma tarefa", TemaTask? temaPrincipal = null, TemaTask? temaCheck = null)
         {
             Id = Guid.NewGuid().ToString();
             Descricao = descricaoInicial;
-            if (tema != null) Tema = tema;
-            else Tema = TemaTask.TemasPadroes().Values.ToArray()[Random.Shared.Next(0, TemaTask.TemasPadroes().Count)];
-            TemaId = Tema.Id;
+            if (temaPrincipal != null) TemaPrincipal = temaPrincipal;
+            else TemaPrincipal = TemaTask.TemasPadroes().Values.ToArray()[Random.Shared.Next(0, TemaTask.TemasPadroes().Count)];
+            TemaPrincipalId = TemaPrincipal.Id;
+
+            if (temaCheck != null) TemaCheck = temaCheck;
+            else TemaCheck = TemaTask.TemasPadroes().Values.ToArray()[Random.Shared.Next(0, TemaTask.TemasPadroes().Count)];
+            TemaCheckId = TemaCheck.Id;
         }
         [JsonConstructor]
-        private Tarefa(string descricao, bool concluida, string id, string temaId)
+        private Tarefa(string descricao, bool concluida, string id, string temaPrincipalId, string temaCheckId)
         {
             Id = id;
             Descricao = descricao;
-            Concluida = concluida;
 
-            var temaEncontrado = App.StateService.DicionarioTemasTask.Values.FirstOrDefault(t => t.Id == temaId);
-            if (temaEncontrado != null)
-            {
-                Tema = temaEncontrado;
-            }
-            else
-            {
-                Tema = TemaTask.TemasPadroes().Values.ToArray()[Random.Shared.Next(0, TemaTask.TemasPadroes().Count)];
-            }
+            var temaEncontrado = App.StateService.DicionarioTemasTask.TryGetValue(temaPrincipalId, out var tema) ? tema : null;
+            if (temaEncontrado != null) TemaPrincipal = temaEncontrado;
+            else TemaPrincipal = TemaTask.TemasPadroes().Values.ToArray()[Random.Shared.Next(0, TemaTask.TemasPadroes().Count)];
+
+            var temaCheckEncontrado = App.StateService.DicionarioTemasTask.TryGetValue(temaCheckId, out var temaCheck) ? temaCheck : null;
+            if (temaCheckEncontrado != null) TemaCheck = temaCheckEncontrado;
+            else TemaCheck = TemaTask.TemasPadroes().Values.ToArray()[Random.Shared.Next(0, TemaTask.TemasPadroes().Count)];
+
+            TemaPrincipalId = TemaPrincipal.Id;
+            TemaCheckId = TemaCheck.Id;
+            Concluida = concluida;
+        }
+
+        partial void OnConcluidaChanged(bool value)
+        {
+            OnPropertyChanged(nameof(OpacidadeDoCheck));
+            OnPropertyChanged(nameof(Tema));
         }
     }
 }
