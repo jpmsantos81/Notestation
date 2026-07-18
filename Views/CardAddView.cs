@@ -96,9 +96,9 @@ namespace Notestation.Views
             };
             picker.ItemsSource = App.StateService.TemasTaskCard.Select(t => t.Nome).ToList();
             if (tema != null)
-                picker.SelectedItem = tema.Id;
+                picker.SelectedItem = tema.Nome;
             else
-                picker.SelectedIndex = 0;
+                picker.SelectedIndex = new Random().Next(0, App.StateService.TemasTaskCard.Count);
 
             vsl.Add(BotaoPadrao("CONFIRMAR", async (s, a) =>
             {

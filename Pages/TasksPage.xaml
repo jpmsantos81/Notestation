@@ -55,32 +55,59 @@
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout 
                     Orientation="Vertical"
-                    ItemSpacing="10"/>
+                    ItemSpacing="7"/>
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="Models:Tarefa">
                     <Border
-                        BackgroundColor="#F0F0F0"
-                        StrokeThickness="1"
+                        BackgroundColor="{Binding Tema.CorDoFundo}"
+                        StrokeThickness="0"
                         Padding="10"
-                        StrokeShape="RoundRectangle 10"
-                        Stroke="#CCCCCC">
+                        StrokeShape="RoundRectangle 10">
                         <HorizontalStackLayout>
-                            <CheckBox
-                                IsChecked="{Binding Concluida}"
-                                Scale="1">
-                                <CheckBox.Behaviors>
-                                    <toolkit:EventToCommandBehavior
-                                            EventName="CheckedChanged"
-                                            Command="{Binding BindingContext.CheckChangedCommand, Source={x:Reference Page}}"
-                                            CommandParameter="{Binding .}" />
-                                </CheckBox.Behaviors>
-                            </CheckBox>
+
+                            <Grid
+                            Margin="3,0,20,0">
+                                <Image
+                                Aspect="AspectFit"
+                                WidthRequest="40"
+                                HeightRequest="40">
+                                    <Image.Source>
+                                        <FontImageSource
+                                            FontFamily="MaterialIconsNew"
+                                            Glyph="&#xE835;"
+                                            Size="256"
+                                            Color="{Binding Tema.CorDaBorda}"/>
+                                    </Image.Source>
+                                </Image>
+
+                                <Image
+                                Aspect="AspectFit"
+                                WidthRequest="35"
+                                Opacity="{Binding OpacidadeDoCheck}">
+                                    <Image.Source>
+                                        <FontImageSource
+                                        FontFamily="MaterialIconsNew"
+                                        Glyph="&#xE876;"
+                                        Size="256"
+                                        Color="{Binding Tema.CorDoCheck}" />
+                                    </Image.Source>
+                                </Image>
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Reference Page}}, Path=BindingContext.CheckCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+                            </Grid>
+                            
                             <Label
-                                Text="{Binding Descricao}"
-                                FontSize="16"
-                                VerticalOptions="Center"
-                                FontFamily="OpenSansRegular"/>
+                            Text="{Binding Descricao}"
+                            FontSize="16"
+                            VerticalOptions="Center"
+                            FontFamily="LeagueSpartan"
+                            TextColor="{Binding Tema.CorDaLetra}"/>
+                            
                         </HorizontalStackLayout>
                     </Border>
                 </DataTemplate>

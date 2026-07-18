@@ -2,26 +2,15 @@
 
 namespace Notestation.Models
 {
-    public partial class TemaTaskCard : ObservableObject
+    public partial class TemaTaskCard(string nome, string fundoDoTitulo, string letraDoTitulo, string fundoDaDescricao, string letraDaDescricao, bool mutavel = true, string id = null!) : ObservableObject
     {
-        public string Nome { get; set; } = string.Empty;
-        public string FundoDoTitulo { get; set; } = string.Empty;
-        public string LetraDoTitulo { get; set; } = string.Empty;
-        public string FundoDaDescricao { get; set; } = string.Empty;
-        public string LetraDaDescricao { get; set; } = string.Empty;
-        public bool Mutavel { get; init; }
-        public string Id { get; init; }
-
-        public TemaTaskCard(string nome, string fundoDoTitulo, string letraDoTitulo, string fundoDaDescricao, string letraDaDescricao, bool mutavel = true, string id = null!)
-        {
-            Nome = nome;
-            FundoDoTitulo = fundoDoTitulo;
-            LetraDoTitulo = letraDoTitulo;
-            FundoDaDescricao = fundoDaDescricao;
-            LetraDaDescricao = letraDaDescricao;
-            Mutavel = mutavel;
-            Id = id ?? Guid.NewGuid().ToString();
-        }
+        public string Nome { get; set; } = nome;
+        public string FundoDoTitulo { get; set; } = fundoDoTitulo;
+        public string LetraDoTitulo { get; set; } = letraDoTitulo;
+        public string FundoDaDescricao { get; set; } = fundoDaDescricao;
+        public string LetraDaDescricao { get; set; } = letraDaDescricao;
+        public bool Mutavel { get; init; } = mutavel;
+        public string Id { get; init; } = id ?? Guid.NewGuid().ToString();
 
         public static Dictionary<string, TemaTaskCard> TemasPadroes() => new()
         {

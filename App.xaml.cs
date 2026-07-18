@@ -1,6 +1,4 @@
-﻿using CommunityToolkit.Maui.Views;
-using Notestation.Services;
-using static Notestation.Views.Core;
+﻿using Notestation.Services;
 
 namespace Notestation
 {

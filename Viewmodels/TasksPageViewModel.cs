@@ -17,10 +17,6 @@ public partial class TasksPageViewModel : ObservableObject
     [ObservableProperty]
     public partial CardDaTarefa Card { get; set; } = new("Nova Lista");
 
-    public TasksPageViewModel()
-    {
-    }
-
     partial void OnCardIdChanged(string value)
     {
         if (!string.IsNullOrEmpty(value))
@@ -32,23 +28,10 @@ public partial class TasksPageViewModel : ObservableObject
             }
         }
     }
-
     [RelayCommand]
-    public void OnCheckChanged(Tarefa tarefa)
+    public static void Check(Tarefa tarefa)
     {
-        if (tarefa != null)
-        {
-            if(tarefa.Concluida)
-            {
-                
-            }
-            else
-            {
-                // A tarefa foi desmarcada como concluída
-                // Aqui você pode adicionar a lógica para lidar com a tarefa não concluída
-                // Por exemplo, você pode atualizar o estado da tarefa no banco de dados ou em uma lista
-            }
-        }
+        tarefa?.Concluida = !tarefa.Concluida;
     }
 
     [RelayCommand]
@@ -67,7 +50,10 @@ public partial class TasksPageViewModel : ObservableObject
 
         //    ]);
     }
-
+    public void ColorirTasks()
+    {
+        
+    }
     public void Dispose()
     {
     }
