@@ -37,7 +37,7 @@ public partial class StateService
         public List<TemaTask> TemasTaskSalvos { get; set; } = new List<TemaTask>();
     }
 
-    private async Task<bool> SalvarEstadoAsync()
+    public async Task<bool> SalvarEstadoAsync()
     {
         if (!_foiCarregado) return false;
 
@@ -169,6 +169,18 @@ public partial class StateService
         return await SalvarEstadoAsync();
     }
 
+    public async Task<bool> AdicionarTaskAsync(CardDaTarefa card, Tarefa task)
+    {
+        if(!Cards.Any(c => c.Id != task.Id)) return false;
+        card.Tarefas.Add(task);
+        return await SalvarEstadoAsync();
+    }
+    public async Task<bool> AdicionarTaskAsync(string cardId, Tarefa task)
+    {
+        var card = Cards.FirstOrDefault(c => c.Id == cardId);
+        if (card == null) return false;
+        return await AdicionarTaskAsync(card, task);
+    }
     public async Task<bool> RemoverCardAsync(CardDaTarefa card)
     {
         bool removido = Cards.Remove(card);

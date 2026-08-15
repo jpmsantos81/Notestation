@@ -5,7 +5,7 @@ using static Notestation.Views.Core;
 
 namespace Notestation.Views
 {
-    public class CardAddView : Popup
+    public partial class CardAddView : Popup
     {
         public CardAddView(string titulo = "", string descricao = "", TemaTaskCard? tema = null)
         {

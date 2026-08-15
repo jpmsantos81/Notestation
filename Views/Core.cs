@@ -109,6 +109,21 @@ namespace Notestation.Views
             return p;
         }
 
+        public static Border BorderPadrao()
+        {
+            return new Border
+            {
+                Margin = 0,
+                Padding = 20,
+                StrokeThickness = 0,
+                BackgroundColor = Color.FromRgba("#13513a"),
+                StrokeShape = new RoundRectangle
+                {
+                    CornerRadius = new CornerRadius(25)
+                }
+            };
+        }
+
         /// <param name="padding">Espaçamento da borda até o conteúdo. Padrão: new(10,5)</param>
         public static Border InputPadrao(out Editor editor, Thickness padding, string placeholder = "", int largura = 20)
         {
@@ -186,8 +201,7 @@ namespace Notestation.Views
         public static Border TituloLabel(out Label label, string texto, int tamanho = 26, string corFundo = "#082319", string corLetra = "#fffbf0")
         {
             var border = TituloLabel(texto, tamanho, corFundo, corLetra);
-            if (border.Content is Label l)
-                label = l;
+            if (border.Content is Label l) label = l;
             else label = new Label();
             return border;
         }
@@ -298,15 +312,21 @@ namespace Notestation.Views
             return borderPrincipal;
         }
 
-        public static Border CoreTask(out Label descricao, out FontImageSource borda, out FontImageSource check)
+        public static Border CoreTask(out Label descricao, out FontImageSource borda, out FontImageSource check, out FontImageSource edicao, Action? acao)
         {
+            TapGestureRecognizer tapGestureRecognizer = new();
+            tapGestureRecognizer.Tapped += (s, a) => acao?.Invoke();
+
             descricao = new Label
             {
-                Text ="fbewffhbfdhhhshvdfjvjndvjjdbvbjcjbvdsjcnjdnvfnvbdnvhbdfbvdbhvbdbhvjdbjcndncdjbvdbcnbdnbvhbdvjdbvjdbbvdjc",
+                Text ="Nova Tarefa",
                 FontSize = 16,
                 FontFamily = "LeagueSpartan",
-                TextColor = Colors.Black,
-                VerticalOptions = LayoutOptions.Center
+                TextColor = Colors.White,
+                VerticalOptions = LayoutOptions.Center,
+                HorizontalOptions = LayoutOptions.Fill,
+                HorizontalTextAlignment = TextAlignment.Start,
+                LineBreakMode = LineBreakMode.WordWrap
             };
 
             borda = new FontImageSource
@@ -314,16 +334,22 @@ namespace Notestation.Views
                 FontFamily = "MaterialIconsNew",
                 Glyph = "\uE835",
                 Size = 256,
-                Color = Colors.Gray
+                Color = Colors.White
             };
             check = new FontImageSource
             {
                 FontFamily = "MaterialIconsNew",
                 Glyph = "\uE876",
                 Size = 256,
-                Color = Colors.LimeGreen
+                Color = Colors.Red
             };
-
+            edicao = new FontImageSource
+            {
+                FontFamily = "MaterialIconsNew",
+                Glyph = "\uE8B8",
+                Size = 256,
+                Color = Colors.White
+            };
             var bordaImg = new Image
             {
                 Aspect = Aspect.AspectFit,
@@ -337,9 +363,18 @@ namespace Notestation.Views
                 Aspect = Aspect.AspectFit,
                 WidthRequest = 35,
                 Opacity = 1,
-                Source = check
+                Source = check,
+                GestureRecognizers = {}
             };
 
+            var edicaoImg = new Image
+            {
+                Aspect = Aspect.AspectFit,
+                WidthRequest = 24,
+                HeightRequest = 24,
+                VerticalOptions = LayoutOptions.Start,
+                Source = edicao
+            };
             var gridCheck = new Grid
             {
                 Margin = new Thickness(3, 0, 20, 0),
@@ -347,20 +382,26 @@ namespace Notestation.Views
                 {
                     bordaImg,
                     checkImg
-                }
+                },
+                GestureRecognizers = { tapGestureRecognizer }
             };
 
-            //tava mexendo aqui, descrição com mais linhas e os negócio tudo 
-            var layout = new VerticalStackLayout
+            Grid layout = GridAutomatico(new Grid
             {
-                Children =
-                {
-                    new HorizontalStackLayout{gridCheck, descricao, }
-                }
-            };
+                ColumnDefinitions =
+                [
+                    new ColumnDefinition{Width = GridLength.Auto},
+                    new ColumnDefinition{Width = GridLength.Star},
+                    new ColumnDefinition{Width = GridLength.Auto}
+                ]
+            },
+            gridCheck,
+            descricao,
+            edicaoImg
+            );
             return new Border
             {
-                BackgroundColor = Colors.White,
+                BackgroundColor = Colors.Black,
                 StrokeThickness = 0,
                 Padding = 10,
                 StrokeShape = new RoundRectangle

@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Notestation.Models;
 using Notestation.Services;
+using Notestation.Views;
 using System.ComponentModel;
 using static Notestation.Views.Core;
 
@@ -29,9 +30,10 @@ public partial class TasksPageViewModel : ObservableObject
         }
     }
     [RelayCommand]
-    public static void Check(Tarefa tarefa)
+    public static async Task Check(Tarefa tarefa)
     {
         tarefa?.Concluida = !tarefa.Concluida;
+        await App.StateService.SalvarEstadoAsync();
     }
 
     [RelayCommand]
@@ -43,16 +45,13 @@ public partial class TasksPageViewModel : ObservableObject
     [RelayCommand]
     public async Task AdicionarTarefa()
     {
-        Card.Tarefas.Add(new Tarefa("Nova Tarefa"));
-        //var popup = PopupPadrao(scroll: out _, out var vsl, 580,
-        //    [
-        //    TituloLabel("ADICIONAR TASK"),
-
-        //    ]);
-    }
-    public void ColorirTasks()
-    {
-        
+        var info = new Dictionary<string, object>
+        {
+            { "cardId", Card.Id }
+        };
+        await Shell.Current.GoToAsync("//" + nameof(MainPage));
+        await MostrarPopupAsync(new TaskAddView(Card));
+        await Shell.Current.GoToAsync("//" + nameof(MainPage) + "//" + nameof(ListaDeTarefas)+"//"+nameof(TasksPage),info);
     }
     public void Dispose()
     {

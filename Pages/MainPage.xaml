@@ -8,6 +8,7 @@
 
     <Grid ColumnDefinitions="*,2*,*"
           RowDefinitions="*,2*,*">
+
         <Image 
         Grid.Row="0" Grid.Column="2"
         Source="config_icone.png"
@@ -16,13 +17,10 @@
         HorizontalOptions="End"
         Margin="0,0,0,10"
         Scale="0.6">
-        <Image.GestureRecognizers>
-            <TapGestureRecognizer Tapped="Configuracoes"/>
-        </Image.GestureRecognizers>
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Tapped="Configuracoes"/>
+            </Image.GestureRecognizers>
         </Image>
-
-        <Label Grid.Row="0" Grid.Column="1"
-               x:Name="Tamanho"/>
 
         <Image 
         Grid.Row="1" Grid.Column="0"
@@ -32,9 +30,9 @@
         VerticalOptions="Start"
         HorizontalOptions="Center"
         Scale="1">
-        <Image.GestureRecognizers>
+            <Image.GestureRecognizers>
                 <TapGestureRecognizer Tapped="IrParaListas"/>
-        </Image.GestureRecognizers>
+            </Image.GestureRecognizers>
         </Image>
 
         <Image 

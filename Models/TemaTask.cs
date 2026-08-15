@@ -33,7 +33,7 @@ namespace Notestation.Models
         public static Dictionary<string, TemaTask> TemasPadroes() => new()
         {
             {"0", new("Capuccino", corDoFundo:"#fff8e6",corDaLetra:"#4c3120",corDaBorda:"#4c3120",corDoCheck:"#4c3120", corDaEdicao: "#4c3120",false, "0") },
-            {"1", new("Café", corDoFundo: "#4c3120", corDaLetra: "#ffffff", corDaBorda: "#fff8e6", corDoCheck: "#fff8e6", corDaEdicao: "#fff8e6",false, "0") },
+            {"1", new("Café", corDoFundo: "#4c3120", corDaLetra: "#ffffff", corDaBorda: "#fff8e6", corDoCheck: "#fff8e6", corDaEdicao: "#ffffff ",false, "1") },
             //{"2", new("Café", corDoFundo: "#4c3120", corDaLetra: "#ffffff", corDaBorda: "#fff8e6", corDoCheck: "#fff8e6", false, "0") }
         };
     }

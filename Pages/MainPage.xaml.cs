@@ -1,5 +1,4 @@
-﻿using Notestation.Services;
-using Notestation.Views;
+﻿using Notestation.Views;
 using CommunityToolkit.Maui.Extensions;
 using CommunityToolkit.Maui;
 

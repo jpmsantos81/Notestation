@@ -22,10 +22,11 @@ namespace Notestation.Models
         public TemaTask TemaCheck { get; set; }
         public string TemaCheckId { get; set; } = string.Empty;
 
-        public Tarefa(string descricaoInicial = "Criar uma tarefa", TemaTask? temaPrincipal = null, TemaTask? temaCheck = null)
+        public Tarefa(string descricaoInicial = "Criar uma tarefa", TemaTask? temaPrincipal = null, TemaTask? temaCheck = null, bool concluida = false)
         {
             Id = Guid.NewGuid().ToString();
             Descricao = descricaoInicial;
+            Concluida = concluida;
             if (temaPrincipal != null) TemaPrincipal = temaPrincipal;
             else TemaPrincipal = TemaTask.TemasPadroes().Values.ToArray()[Random.Shared.Next(0, TemaTask.TemasPadroes().Count)];
             TemaPrincipalId = TemaPrincipal.Id;

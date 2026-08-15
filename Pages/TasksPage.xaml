@@ -51,6 +51,7 @@
             Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
             Margin="40,10"
             ItemsSource="{Binding Card.Tarefas}"
+            ItemsUpdatingScrollMode="KeepScrollOffset"
             SelectionMode="None">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout 
@@ -64,10 +65,11 @@
                         StrokeThickness="0"
                         Padding="10"
                         StrokeShape="RoundRectangle 10">
-                        <HorizontalStackLayout>
+                        <Grid ColumnDefinitions="auto,*,auto">
 
-                            <Grid
-                            Margin="3,0,20,0">
+                            <Grid 
+                            Grid.Column="0"
+                            Margin="3,0,0,0">
                                 <Image
                                 Aspect="AspectFit"
                                 WidthRequest="40"
@@ -100,15 +102,34 @@
                                         CommandParameter="{Binding .}" />
                                 </Grid.GestureRecognizers>
                             </Grid>
-                            
+
                             <Label
+                            Grid.Column="1"
                             Text="{Binding Descricao}"
                             FontSize="16"
+                            Margin="20,0"
                             VerticalOptions="Center"
+                            HorizontalOptions="Fill"
+                            HorizontalTextAlignment="Start"
                             FontFamily="LeagueSpartan"
                             TextColor="{Binding Tema.CorDaLetra}"/>
-                            
-                        </HorizontalStackLayout>
+
+                            <Image
+                            Grid.Column="2"
+                            Aspect="AspectFit"
+                            WidthRequest="24"
+                            HeightRequest="24"
+                            VerticalOptions="Start">
+                                <Image.Source>
+                                    <FontImageSource
+                                        FontFamily="MaterialIconsNew"
+                                        Glyph="&#xE8B8;"
+                                        Size="256"
+                                        Color="{Binding Tema.CorDaEdicao}"/>
+                                </Image.Source>
+                            </Image>
+
+                        </Grid>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
